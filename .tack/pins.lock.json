@@ -1,0 +1,164 @@
+{
+  "$declared": {
+    "disko": "github:nix-community/disko",
+    "home-manager": "github:nix-community/home-manager/release-26.05",
+    "lanzaboote": "github:nix-community/lanzaboote",
+    "nix-index-database": "github:nix-community/nix-index-database",
+    "nix-vscode-extensions": "github:nix-community/nix-vscode-extensions",
+    "nixos-hardware": "github:NixOS/nixos-hardware",
+    "noctalia": "github:noctalia-dev/noctalia",
+    "sops-nix": "github:Mic92/sops-nix",
+    "spesa": "github:TonioGela/spesa_bot",
+    "todo-txt-rs": "github:TonioGela/todo-txt-rs"
+  },
+  "disko": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "disko",
+    "rev": "de5708739256238fb912c62f03988815db89ec9a",
+    "narHash": "sha256-CNzzBsRhq7gg4BMBuTDObiWDH/rFYHEuDRVOwCcwXw4=",
+    "lastModified": 1768920986,
+    "archive": {
+      "hash": "sha256-hS+eRcjC8OP6VHya3QXMf2dMrbN4yRkl69/CDQvDIkw=",
+      "outHash": "sha256-vY8xpCZvH9EbdwlVkcKWBt421V1fmEXj/q2m/w5w3FE="
+    },
+    "public": true,
+    "tag": "v1.13.0",
+    "version": "1.13.0"
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+    "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+    "lastModified": 1795325060,
+    "archive": {
+      "hash": "sha256-uI68cLZUGc9coB+eRQDniXf4nwpKRZ+zWPwcpyZ++ZM=",
+      "outHash": "sha256-b8CGREQa+YGKmu44Z/CXm+st7TowurMx9+rYXqhyppM="
+    },
+    "public": true
+  },
+  "lanzaboote": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "lanzaboote",
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
+    "archive": {
+      "hash": "sha256-vty9/XRVJWpusWkZMHcxO+aj4x3n6G6HikmGDrsjba0=",
+      "outHash": "sha256-HMQoN0FgDz9D4PYyh8evG6U7Am7LWHflQLn5NQtD4KU="
+    },
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
+    "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
+    "lastModified": 1795952626,
+    "archive": {
+      "hash": "sha256-cSZOsbsGMROndbBbcxuOzeMkPS2TXzRiytYOYKMfw6I=",
+      "outHash": "sha256-8hk3r8quOj2lT+y4B3yqfhYQ5ceky0URziVroleoans="
+    },
+    "public": true
+  },
+  "nix-vscode-extensions": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-vscode-extensions",
+    "rev": "85a5f501d206e83e386fbd31cdcd7629173ee078",
+    "narHash": "sha256-xxa/oSXww8N4VjuP5q9Ua1wE1i+8qtbxcCwePlGyVB4=",
+    "lastModified": 1795934656,
+    "archive": {
+      "hash": "sha256-SvdhF34PMq/cNFW3kJoLhY6g6iRAfllFMy7+2Rs6V3U=",
+      "outHash": "sha256-Ojol1uVz6YHSZqzu+yV5Sio3+nET94zRmCTjHTWw7OI="
+    },
+    "public": true
+  },
+  "nixos-hardware": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixos-hardware",
+    "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
+    "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
+    "lastModified": 1795958226,
+    "archive": {
+      "hash": "sha256-bURxSvqDpDMuvFePnfl8RfEZE+VuHZNnLWmSJQAxcx0=",
+      "outHash": "sha256-IscEKzUr/NStbtMP8BTzjic6IpastYdKPKEVwSBIpQg="
+    },
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15197.5b31ff946309/nixexprs.tar.xz",
+    "rev": "5b31ff946309736077f0c4ee23bb85d0a0a1c181",
+    "narHash": "sha256-stBUKoAxSkkZETHvCOkApoJxXsZjwLcCYJE2qmdh74s="
+  },
+  "nixpkgs-unstable": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.xz",
+    "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+    "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk="
+  },
+  "noctalia": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "noctalia",
+    "rev": "a5444b9a2c2bc7c1aed5c59298a268e45de14055",
+    "narHash": "sha256-3Bt4df3TM7shQGxQbSDBjYk74oemNvRl4KT3DmLZGF4=",
+    "lastModified": 1795184512,
+    "archive": {
+      "hash": "sha256-M05mlLSmRAIMwRIg0vc9lnqTTdQ4ht4OLRYHXrNoeRU=",
+      "outHash": "sha256-pV0si03qZSNFUR6K60h/Qah+xfiiNQ/BSpHPFi2q8pA="
+    },
+    "public": true,
+    "tag": "v5.6.0",
+    "version": "5.6.0"
+  },
+  "sops-nix": {
+    "type": "github",
+    "owner": "Mic92",
+    "repo": "sops-nix",
+    "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+    "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+    "lastModified": 1795471345,
+    "archive": {
+      "hash": "sha256-2ZI5+AqWi91tCzKiV3/k3Qi0nMIqzdA9eo1+bbo5kbk=",
+      "outHash": "sha256-+fngyYnMclvFoWYk4p1brXTSnEyGciBHqK+3daLR5ZY="
+    },
+    "public": true
+  },
+  "spesa": {
+    "type": "github",
+    "owner": "TonioGela",
+    "repo": "spesa_bot",
+    "rev": "5a70420e5b52f6a537ada8ece1d0c2b7e69c8573",
+    "narHash": "sha256-jAtm/NpvynyIX9nnAOfGzaZiO/OHeTw3h8PykD4nsrM=",
+    "lastModified": 1794834738,
+    "archive": {
+      "hash": "sha256-9JqJpmUWGRxc+X++Fc1OHiRlN40Av1KKBBAmr64YJlw=",
+      "outHash": "sha256-vEnhp1ovsu/8mnwINGTX9afFuOZPY2lVRRAlGF9gEK4="
+    },
+    "public": true
+  },
+  "todo-txt-rs": {
+    "type": "github",
+    "owner": "TonioGela",
+    "repo": "todo-txt-rs",
+    "rev": "fd4628791badd325a9adc0b5e5793d2b1ec7a0e7",
+    "narHash": "sha256-h39K4d3DpAKxOkr/qEWiXr41/+b1HI6QEV4Rw7obNws=",
+    "lastModified": 1795437865,
+    "archive": {
+      "hash": "sha256-JjfyY7Xzzs4sRPMxLOe+QSx0GFzmE5qDdRpcVVEB29c=",
+      "outHash": "sha256-/RPbBmaAmwOs9TS3Q2yjE/SwinTWEopcTy/ItJE3Jfc="
+    },
+    "public": true,
+    "tag": "v0.1.0",
+    "version": "0.1.0"
+  }
+}

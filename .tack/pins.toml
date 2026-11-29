@@ -1,0 +1,61 @@
+[tack]
+type="fetch"
+
+[shorturls]
+gh = "github:{path}"
+toniogela = "github:TonioGela/{path}"
+
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
+
+[inputs.nixpkgs-unstable]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[inputs.lanzaboote]
+url = "gh:nix-community/lanzaboote"
+tag = "v{version}"
+
+[inputs.sops-nix]
+url = "gh:Mic92/sops-nix"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+tag = "v{version}"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager/release-26.05"
+
+[inputs.nix-vscode-extensions]
+url = "gh:nix-community/nix-vscode-extensions"
+
+[inputs.nixos-hardware]
+url = "gh:NixOS/nixos-hardware"
+
+[inputs.nix-index-database]
+url = "gh:nix-community/nix-index-database"
+
+[inputs.todo-txt-rs]
+url = "toniogela:todo-txt-rs"
+tag = "v{version}"
+
+[inputs.spesa]
+url = "toniogela:spesa_bot"
+
+[inputs.noctalia]
+url = "gh:noctalia-dev/noctalia"
+tag = "v{version}"
