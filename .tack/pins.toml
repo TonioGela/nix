@@ -5,19 +5,6 @@ type="fetch"
 gh = "github:{path}"
 toniogela = "github:TonioGela/{path}"
 
-[all_follow]
-# nixpkgs = "nixpkgs"
-# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
-
-# inputs.<name> fields
-#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
-#   type            flake (default), fetch, or fixed
-#   flake           legacy false means type = "fetch"
-#   follows         { child = "pin" } override map
-#   exclude_follow  all_follow names to skip
-#   dir             subdir holding flake.nix
-#   submodules      fetch git submodules
-#   unpack          fixed-only tarball or file
 [inputs]
 
 [inputs.nixpkgs]

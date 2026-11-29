@@ -13,7 +13,7 @@
       "8250.nr_uarts=0"
     ];
     loader = {
-      timeout = 0;
+      timeout = 1;
       systemd-boot = {
         enable = false; # lanzaboote requires this to be false
         editor = false;
