@@ -1,5 +1,5 @@
 let
-  pins = import ./npins;
+  pins = import ./.tack;
   sources = rec {
     nix-vscode-extensions = (import pins.nix-vscode-extensions).overlays.default;
     pkgs = import pins.nixpkgs { config.allowUnfree = true; };

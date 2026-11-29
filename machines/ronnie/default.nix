@@ -119,6 +119,11 @@
     ];
   };
 
+  programs.tack = {
+    enable = true;
+    package = pkgsUnstable.tack;
+  };
+
   home-manager.users.toniogela = {
     home.packages = [
       pkgs.qbittorrent

@@ -10,7 +10,7 @@ let
       nix.package = pkgsUnstable.nixVersions.latest;
       nix.settings.experimental-features = [
         "nix-command"
-        "pipe-operators"
+	"fetch-tree"
       ];
       nix.settings.trusted-users = [
         "root"
