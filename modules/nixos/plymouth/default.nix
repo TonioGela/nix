@@ -8,10 +8,8 @@
 
   boot = {
     initrd = {
-      verbose = false;
       kernelModules = [ "amdgpu" ];
       availableKernelModules = [ "amdgpu" ];
-      systemd.enable = true;
     };
     plymouth = {
       enable = true;
