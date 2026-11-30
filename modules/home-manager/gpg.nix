@@ -40,6 +40,13 @@
       noAllowExternalCache = true;
     };
 
+    # pinentry-gnome3 shows its prompt through gcr-prompter, a GTK3 process.
+    # It follows the GTK dark preference, which noctalia does not set by itself.
+    gtk = pkgs.lib.mkIf pkgs.stdenv.isLinux {
+      enable = true;
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+    };
+
     # https://tsawyer87.github.io/posts/gpg-agent_on_nixos/
     programs.gpg = {
       ## Enable GnuPG

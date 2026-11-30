@@ -8,33 +8,40 @@ toniogela = "github:TonioGela/{path}"
 [inputs]
 
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+group = "pkgs"
 
 [inputs.nixpkgs-unstable]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+group = "pkgs"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager/release-26.11"
+group = "pkgs"
+
+[inputs.nix-index-database]
+url = "gh:nix-community/nix-index-database"
+group = "pkgs"
 
 [inputs.lanzaboote]
 url = "gh:nix-community/lanzaboote"
 tag = "v{version}"
+group = "hardware"
 
-[inputs.sops-nix]
-url = "gh:Mic92/sops-nix"
+[inputs.nixos-hardware]
+url = "gh:NixOS/nixos-hardware"
+group = "hardware"
 
 [inputs.disko]
 url = "github:nix-community/disko"
 tag = "v{version}"
+group = "hardware"
 
-[inputs.home-manager]
-url = "gh:nix-community/home-manager/release-26.05"
+[inputs.sops-nix]
+url = "gh:Mic92/sops-nix"
 
 [inputs.nix-vscode-extensions]
 url = "gh:nix-community/nix-vscode-extensions"
-
-[inputs.nixos-hardware]
-url = "gh:NixOS/nixos-hardware"
-
-[inputs.nix-index-database]
-url = "gh:nix-community/nix-index-database"
 
 [inputs.todo-txt-rs]
 url = "toniogela:todo-txt-rs"
