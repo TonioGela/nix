@@ -9,6 +9,7 @@ let
   es_de_version = "357718352";
   es_de_home_path = "$HOME/.config/"; # it will use an ES-DE folder
   cores_path = "/etc/profiles/per-user/toniogela/lib/retroarch/cores"; # This is necessary as I use home.useUserPackages
+  syncthingEnabled = config.retroGaming.syncthing.enable;
 
   emulationStationDE-unwrapped = pkgs.appimageTools.wrapType2 {
     name = "emulationstation-de-unwrapped";
@@ -33,6 +34,13 @@ let
   '';
 in
 {
+  options.retroGaming.syncthing.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Sync RetroArch saves/states through eddie. Off also hides the Syncthing Web UI launcher icon.";
+  };
+
+  config = {
   programs.retroarch = {
     enable = true;
     package = pkgsUnstable.retroarch-bare;
@@ -57,23 +65,7 @@ in
     source = ./bios;
     recursive = true;
   };
-  # Saves/states synced through eddie with the trimui (see modules/nixos/syncthing.nix)
-  services.syncthing = {
-    enable = true;
-    settings = {
-      devices.eddie.id = "ITEN6PF-J4WDTDK-3RLD4ZB-7RSI4FG-JVK4KMU-2MOJTL3-3OYH7ON-JZAMZQB";
-      folders.retroarch-saves = {
-        path = "${config.home.homeDirectory}/.config/retroarch/saves";
-        devices = [ "eddie" ];
-      };
-    };
-  };
-
-  home.packages = [ 
-    emulationStationDE
-    pkgs.pcsx2
-    pkgs.dolphin-emu
-  ];
+  home.packages = [ emulationStationDE ];
 
   home.file.".config/ES-DE/custom_systems/es_find_rules.xml".text = ''
     <ruleList>
@@ -108,11 +100,30 @@ in
   home.file.".config/ES-DE/settings/es_settings.xml".source =
     config.lib.file.mkOutOfStoreSymlink ./es_settings.xml;
 
+  # Saves/states synced through eddie with the trimui (see modules/nixos/syncthing.nix)
+  services.syncthing = lib.mkIf syncthingEnabled {
+    enable = true;
+    settings = {
+      devices.eddie.id = "ITEN6PF-J4WDTDK-3RLD4ZB-7RSI4FG-JVK4KMU-2MOJTL3-3OYH7ON-JZAMZQB";
+      folders.retroarch-saves = {
+        path = "${config.home.homeDirectory}/.config/retroarch/saves";
+        devices = [ "eddie" ];
+      };
+    };
+  };
+
+  # Syncthing ships syncthing-ui.desktop; this overrides it to hide the icon when syncthing is off
+  xdg.desktopEntries.syncthing-ui = lib.mkIf (!syncthingEnabled) {
+    name = "Syncthing Web UI";
+    noDisplay = true;
+  };
+
   xdg.desktopEntries.emulationstation-de = lib.mkIf pkgs.stdenv.isLinux {
-    name = "EmulationStation DE";
+    name = "EmulationStation";
     exec = "emulationstation-de %U";
     categories = [ "Game" ];
     icon = ./ES-DE.ico;
     comment = "EmulationStation Desktop Edition";
+  };
   };
 }

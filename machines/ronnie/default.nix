@@ -49,8 +49,7 @@
     gif
     gpg
     hide-desktop-entries
-    kitty
-    microscope-viewer
+    hypervolt
     minesweep
     mpv
     neovim
@@ -71,6 +70,9 @@
 
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
+
+  # Drops the NixOS Manual launcher entry
+  documentation.nixos.enable = false;
 
   fonts.packages = [
     pkgs.nerd-fonts.sauce-code-pro
@@ -98,8 +100,6 @@
     KERNEL=="ttyACM*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="16d0", MODE="0666"
     # Fake CSR BT dongle, for Dolphin Bluetooth Passthrough (Dolphin detaches btusb itself)
     SUBSYSTEM=="usb", ATTRS{idVendor}=="0a12", ATTRS{idProduct}=="0001", MODE="0660", GROUP="input"
-    # Geek szitman supercamera USB microscope (non-UVC), for microscope-viewer
-    SUBSYSTEM=="usb", ATTR{idVendor}=="0329", ATTR{idProduct}=="2022", MODE="0666"
     # TP-Link UB500 (RTL8761BU), same purpose
     SUBSYSTEM=="usb", ATTRS{idVendor}=="2357", ATTRS{idProduct}=="0604", MODE="0660", GROUP="input"
   '';
@@ -181,6 +181,8 @@
 
     vscodium.profileFile = "nixos";
 
+    retroGaming.syncthing.enable = false;
+
     firefox.additionalExtensions = [
       {
         shortId = "my-online-learning-downloader";
@@ -211,12 +213,12 @@
         name = "Manage Printing";
       }
       {
-        filename = "mpv";
-        name = "mpv Media Player";
+        filename = "dev.noctalia.Noctalia";
+        name = "Noctalia";
       }
       {
-        filename = "nixos-manual";
-        name = "NixOS Manual";
+        filename = "mpv";
+        name = "mpv Media Player";
       }
       {
         filename = "nvim";
