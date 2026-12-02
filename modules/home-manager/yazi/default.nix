@@ -5,7 +5,7 @@
   ...
 }:
 {
-  xdg.desktopEntries.yazi = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.desktopEntries.yazi = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     name = "yazi";
     noDisplay = true;
   };
@@ -13,7 +13,7 @@
   home.packages = [
     pkgsUnstable.mdfried
   ]
-  ++ lib.optionals pkgs.stdenv.isLinux [
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.glib # gio, needed by the gvfs plugin
     pkgs.ripdrag
     pkgs.loupe # TODO Remove the loupe binding on darwin
@@ -43,7 +43,7 @@
         hash = "sha256-h3aN1+Ekl+Tg0KCM3hbqMPgSHSYD6RAAcPJUJ0j6UJg=";
       };
     }
-    // lib.optionalAttrs pkgs.stdenv.isLinux {
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       gvfs = pkgsUnstable.yaziPlugins.gvfs;
     };
     initLua = ''
@@ -51,7 +51,7 @@
         colors = { w = "green" },
         icons = { w = "✓" },
       }
-      ${lib.optionalString pkgs.stdenv.isLinux ''require("gvfs"):setup {}''}
+      ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''require("gvfs"):setup {}''}
       -- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
       -- require("full-border"):setup { type = ui.Border.ROUNDED }
       -- Hide StatusBar and Header
@@ -259,7 +259,7 @@
           desc = "Show only unwatched";
         }
       ]
-      ++ lib.optionals pkgs.stdenv.isLinux [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         {
           on = [
             "g"

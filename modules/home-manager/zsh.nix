@@ -177,7 +177,7 @@ in
       };
     };
 
-    xdg.desktopEntries."org.pwmt.zathura" = lib.mkIf pkgs.stdenv.isLinux {
+    xdg.desktopEntries."org.pwmt.zathura" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       name = "Zathura";
       noDisplay = true;
     };

@@ -118,7 +118,7 @@ in
     noDisplay = true;
   };
 
-  xdg.desktopEntries.emulationstation-de = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.desktopEntries.emulationstation-de = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     name = "EmulationStation";
     exec = "emulationstation-de %U";
     categories = [ "Game" ];

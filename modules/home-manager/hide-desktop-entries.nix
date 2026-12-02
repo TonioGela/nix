@@ -26,7 +26,7 @@
     };
   };
 
-  config.xdg.desktopEntries = lib.mkIf pkgs.stdenv.isLinux (
+  config.xdg.desktopEntries = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
     builtins.listToAttrs (
       map (m: {
         name = m.filename;

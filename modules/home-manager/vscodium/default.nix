@@ -16,7 +16,7 @@
 
   config = {
 
-    xdg.desktopEntries.codium = lib.mkIf pkgs.stdenv.isLinux {
+    xdg.desktopEntries.codium = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       name = "VSCodium";
       noDisplay = true;
     };

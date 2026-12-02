@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 {
-  config = lib.mkIf pkgs.stdenv.isLinux {
+  config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     home.packages = [
       (pkgs.writeShellScriptBin "gif" ''
     out=''${1:-out}

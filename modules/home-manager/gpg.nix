@@ -35,14 +35,14 @@
       enable = true;
       enableSshSupport = true;
       enableZshIntegration = true;
-      pinentry.package = if pkgs.stdenv.isLinux then pkgs.pinentry-gnome3 else pkgs.pinentry_mac;
+      pinentry.package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.pinentry-gnome3 else pkgs.pinentry_mac;
       sshKeys = if config.gpg.sshKeys == [ ] then null else config.gpg.sshKeys;
       noAllowExternalCache = true;
     };
 
     # pinentry-gnome3 shows its prompt through gcr-prompter, a GTK3 process.
     # It follows the GTK dark preference, which noctalia does not set by itself.
-    gtk = pkgs.lib.mkIf pkgs.stdenv.isLinux {
+    gtk = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       enable = true;
       gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
     };
