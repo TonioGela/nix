@@ -17,6 +17,7 @@
     fixhub
     gpu-screen-recorder
     greetd
+    hypervolt
     lanzaboote
     minidlna
     network
@@ -49,7 +50,6 @@
     gif
     gpg
     hide-desktop-entries
-    hypervolt
     minesweep
     mpv
     neovim

@@ -1,0 +1,7 @@
+[tack]
+type = "fetch"
+
+[inputs]
+
+[inputs.hypervolt-modules]
+url = "git+https://gitlab.com/hypervolt/nix/shared-home-manager-modules.git?ref=restish-v2-support"

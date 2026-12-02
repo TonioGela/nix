@@ -18,7 +18,7 @@
 
   config = {
 
-    xdg.desktopEntries.kitty = lib.mkIf pkgs.stdenv.isLinux {
+    xdg.desktopEntries.kitty = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       name = "kitty";
       noDisplay = true;
     };

@@ -5,12 +5,13 @@
 }:
 {
   # To use this config effectively rememeber to:
+  # - Login into glab cli tool
   # - Import the old or create a new gpg key to sign commits and set it both in glab and here
   # - Import the old or create a new SSH key to put in the keys repo
   # - Import .sbt/.credentials # TODO Actually this can be made a template with sops-nix
   # - On nixos set services.pcscd.enable = true; and services.udev.packages = [ pkgs.yubikey-personalization ];
 
-  imports = [ (import (import ./npins).hypervolt-modules) ];
+  imports = [ (import (import ./.tack).hypervolt-modules) ];
 
   home.file.".aws/config".source = ./aws_config;
 
@@ -18,12 +19,10 @@
     {
       condition = "gitdir:~/work/";
       contents = {
-        settings.user.name = "Antonio Gelameris";
-        settings.user.email = "antonio.gelameris@hypervolt.co.uk";
-        signing = {
-          signByDefault = true;
-          key = "25901F702B062B05";
-        };
+        user.name = "Antonio Gelameris";
+        user.email = "antonio.gelameris@hypervolt.co.uk";
+        user.signingKey = "25901F702B062B05";
+        commit.gpgSign = true;
       };
     }
   ];

@@ -156,15 +156,12 @@
     "type": "github",
     "owner": "TonioGela",
     "repo": "todo-txt-rs",
-    "rev": "fd4628791badd325a9adc0b5e5793d2b1ec7a0e7",
-    "narHash": "sha256-h39K4d3DpAKxOkr/qEWiXr41/+b1HI6QEV4Rw7obNws=",
-    "lastModified": 1795437865,
-    "archive": {
-      "hash": "sha256-JjfyY7Xzzs4sRPMxLOe+QSx0GFzmE5qDdRpcVVEB29c=",
-      "outHash": "sha256-/RPbBmaAmwOs9TS3Q2yjE/SwinTWEopcTy/ItJE3Jfc="
-    },
+    "rev": "488a1100c10259f2cc3547c2b2a51a979d1772df",
+    "narHash": "sha256-qCbT1jFjTnV7cEEhwmgb0OXTPifbPb2w9JAOXFuQdDY=",
+    "lastModified": 1796163904,
+    "archive": null,
     "public": true,
-    "tag": "v0.1.0",
-    "version": "0.1.0"
+    "tag": "v0.2.0",
+    "version": "0.2.0"
   }
 }

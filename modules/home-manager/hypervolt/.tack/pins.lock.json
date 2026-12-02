@@ -1,0 +1,13 @@
+{
+  "$declared": {
+    "hypervolt-modules": "git+https://gitlab.com/hypervolt/nix/shared-home-manager-modules.git?ref=restish-v2-support"
+  },
+  "hypervolt-modules": {
+    "type": "git",
+    "url": "https://gitlab.com/hypervolt/nix/shared-home-manager-modules.git",
+    "ref": "refs/heads/restish-v2-support",
+    "rev": "0dbc836256b572c391fa164a7c896c1a0b2ddd76",
+    "narHash": "sha256-Q+Jfwue/UQ23j7NgJMW007uDnZrh6YgRwF698yCsT/M=",
+    "lastModified": 1796146238
+  }
+}
