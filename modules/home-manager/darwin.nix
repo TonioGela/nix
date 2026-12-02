@@ -10,7 +10,6 @@ let
     readDir
     concatMap
     attrNames
-    replaceStrings
     concatStringsSep
     ;
 
@@ -19,17 +18,19 @@ let
   );
   desktopApps = filter (x: (readDir x.outPath) ? Applications) config.home.packages;
   appPaths = concatMap (
-    x: map (n: "${x.outPath}/Applications/${n}") (attrNames (readDir "${x.outPath}/Applications"))
+    x:
+    map (n: "${x.outPath}/Applications/${n}") (
+      filter (lib.hasSuffix ".app") (attrNames (readDir "${x.outPath}/Applications"))
+    )
   ) desktopApps;
-  fancyPath = x: "Macintosh HD" + (replaceStrings [ "/" ] [ ":" ] x);
   destinationPath = "${config.home.homeDirectory}/Applications/Home Manager Apps";
   refreshCommand = ''
-    /usr/bin/osascript -e 'tell application "Finder" to update folder "${fancyPath destinationPath}"'
+    /usr/bin/osascript -e 'tell application "Finder" to update (POSIX file "${destinationPath}" as alias)'
   '';
   commandF = x: ''
-    /usr/bin/osascript -e 'tell application "Finder" to make alias file to file "${x}" at "${fancyPath destinationPath}"' >/dev/null
+    /usr/bin/osascript -e 'tell application "Finder" to make alias file to (POSIX file "${x}" as alias) at (POSIX file "${destinationPath}" as alias)' >/dev/null
   '';
-  creationCommands = concatStringsSep "\n" (map commandF (map fancyPath appPaths));
+  creationCommands = concatStringsSep "\n" (map commandF appPaths);
   # The sleep is due to the fact that Finder might need some time to release some internal metadata and actually free the name
   command = ''
     rm -rf "${destinationPath}"
