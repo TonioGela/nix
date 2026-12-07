@@ -14,10 +14,6 @@
   services.home-assistant = {
     enable = true;
 
-    # Only ever reached through caddy's reverse proxy or tailscale, never
-    # directly on 8123 from the outside
-    openFirewall = false;
-
     extraComponents = [
       # Required to complete the onboarding
       "default_config"
