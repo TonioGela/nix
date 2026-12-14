@@ -26,9 +26,10 @@
   ];
 
   zsh = {
+    # Decrypted by sops-nix on NixOS (see modules/nixos/hypervolt.nix); empty elsewhere.
     extraSessionVariables =
       let
-        token = "$(${pkgs.lib.getExe pkgs.yq} --exit-status --raw-output '.hosts[\"gitlab.com\"].token' ~/.config/glab-cli/config.yml)";
+        token = "$(cat /run/secrets/gitlab_token 2>/dev/null)";
       in
       {
         TF_TOKEN_gitlab_com = token;

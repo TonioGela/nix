@@ -6,9 +6,12 @@
 
   home-manager.users.toniogela.imports = [ modules.home-manager.hypervolt ];
 
-  # ~/.sbt/.credentials for the GitLab package registry. Only the token is encrypted
-  # (gitlab_registry_token in machines/ronnie/secrets.yml); the rest is plain text here.
-  sops.secrets.gitlab_registry_token = { };
+  # GitLab token (gitlab_token in machines/ronnie/secrets.yml), used by glab/terraform via
+  # the home-manager module and by sbt below for the GitLab package registry.
+  sops.secrets.gitlab_token.owner = "toniogela";
+
+  # ~/.sbt/.credentials for the GitLab package registry. Only the token is encrypted;
+  # the rest is plain text here.
   sops.templates.sbt-credentials = {
     owner = "toniogela";
     group = "users";
@@ -18,7 +21,7 @@
       realm=GitLab Packages Registry
       host=gitlab.com
       user=oauth2
-      password=${config.sops.placeholder.gitlab_registry_token}
+      password=${config.sops.placeholder.gitlab_token}
     '';
   };
   systemd.tmpfiles.rules = [ "d /home/toniogela/.sbt 0700 toniogela users -" ];

@@ -32,6 +32,7 @@
     trimui
     udisks
     virtualisation
+    waydroid
     wifi
   ];
 
