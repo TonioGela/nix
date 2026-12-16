@@ -6,7 +6,7 @@
   ...
 }:
 let
-  es_de_version = "357718352";
+  es_de_version = "3.5.0";
   es_de_home_path = "$HOME/.config/"; # it will use an ES-DE folder
   cores_path = "/etc/profiles/per-user/toniogela/lib/retroarch/cores"; # This is necessary as I use home.useUserPackages
   syncthingEnabled = config.retroGaming.syncthing.enable;
@@ -16,7 +16,7 @@ let
     pname = "emulationstation-de";
     version = es_de_version;
     src = pkgs.fetchurl {
-      url = "https://gitlab.com/es-de/emulationstation-de/-/package_files/${es_de_version}/download";
+      url = "https://packages.es-de.org/release/${es_de_version}/ES-DE_x64.AppImage";
       sha256 = "sha256-q8KZmhI4X4V3W9P5hvqJHHa2nfN5H3wS5MeDzzw2MPU=";
     };
   };
