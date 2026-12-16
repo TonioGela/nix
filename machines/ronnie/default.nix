@@ -40,6 +40,7 @@
     calibre
     modernfontstacks
     firefox
+    firefoxpwa
     git
     retro-gaming
     rust
